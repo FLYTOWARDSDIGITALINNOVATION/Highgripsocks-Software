@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #19243b;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --navy: #18243d;
+  --pink: #d20b83;
+  --pink-light: #f17ec7;
+  --muted: #8291a9;
+  --border: #d8dfeb;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input, select { font: inherit; }
+.login-layout { display: grid; grid-template-columns: 1.17fr 1fr; min-height: 100vh; }
+.brand-panel { position: relative; display: flex; min-height: 100vh; flex-direction: column; overflow: hidden; padding: 30px clamp(26px, 2.8vw, 54px) 30px; color: #fff; background: var(--navy); }
+.brand-panel::before, .brand-panel::after { position: absolute; z-index: 0; width: 570px; height: 570px; border: 1px solid rgb(255 255 255 / 3%); border-radius: 50%; content: ''; pointer-events: none; }
+.brand-panel::before { top: -230px; right: -90px; box-shadow: 0 0 0 78px rgb(255 255 255 / 1.5%), 0 0 0 156px rgb(255 255 255 / 1.2%); }
+.brand-panel::after { right: -200px; bottom: -400px; }
+.brand-mark, .brand-copy, .brand-message, .features { position: relative; z-index: 1; }
+.brand-mark { position: absolute; top: 30px; left: clamp(26px, 2.8vw, 54px); display: grid; width: 57px; height: 57px; place-items: center; border-radius: 16px; background: var(--pink); box-shadow: 0 10px 26px rgb(210 11 131 / 20%); font-size: 19px; font-weight: 700; letter-spacing: -2px; }
+.brand-copy { margin-left: 73px; }
+.brand-name { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+.brand-tagline { margin-top: 7px; color: #a6b6d0; font-size: 13px; letter-spacing: .5px; }
+.brand-message { margin-top: clamp(150px, 28vh, 210px); margin-bottom: auto; padding: 0 0 22px; }
+.eyebrow, .form-eyebrow { margin: 0; color: var(--pink-light); font-size: 11px; font-weight: 600; letter-spacing: 1.8px; }
+.brand-message h1 { margin: 18px 0 14px; font-size: clamp(36px, 3.2vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -2px; }
+.brand-message h1 span { color: var(--pink-light); }
+.brand-description { max-width: 700px; margin: 0; color: #b4c2d8; font-size: 16px; line-height: 1.5; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feature { display: flex; align-items: center; gap: 10px; color: #e0e7f2; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.feature svg { width: 22px; min-width: 22px; color: #f05db5; stroke-width: 1.8; }
+.form-panel { display: grid; place-items: start center; padding: 12px clamp(28px, 6.2vw, 118px); background: #fff; }
+.form-wrap { width: min(100%, 578px); }
+.form-eyebrow { color: var(--pink); font-size: 10px; letter-spacing: 1.5px; }
+.form-wrap h2 { margin: 12px 0 6px; font-size: clamp(30px, 2.1vw, 33px); font-weight: 400; letter-spacing: -1.2px; }
+.form-intro { margin: 0 0 15px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.field-label { display: block; margin: 0 0 5px; color: #566782; font-size: 14px; font-weight: 600; }
+form > input, .password-field, form > select { width: 100%; height: 50px; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: #52627c; }
+form > input, .password-field input { padding: 0 15px; outline: none; }
+form > input:focus, .password-field:focus-within, form > select:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgb(210 11 131 / 10%); }
+.password-field { display: flex; align-items: center; }
+.password-field input { width: 100%; height: 100%; border: 0; border-radius: inherit; background: transparent; color: inherit; }
+.password-field input:focus { outline: 0; }
+.visibility-button { display: grid; width: 48px; height: 100%; flex: 0 0 48px; place-items: center; border: 0; background: transparent; color: #8090a8; cursor: pointer; }
+.visibility-button svg { width: 19px; }
+form > select { padding: 0 14px; color: #52627c; font-size: 14px; font-weight: 600; }
+.form-options { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; }
+.remember { display: flex; align-items: center; gap: 8px; color: #64738b; font-size: 13px; cursor: pointer; }
+.remember input { width: 17px; height: 17px; margin: 0; accent-color: #0d6efd; }
+.form-options a { color: var(--pink); font-size: 13px; text-decoration: none; }
+.form-options a:hover { text-decoration: underline; }
+.submit-button { width: 100%; min-height: 48px; border: 0; border-radius: 8px; background: var(--pink); box-shadow: 0 9px 20px rgb(210 11 131 / 17%); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+.submit-button:hover { transform: translateY(-1px); background: #bb0874; }
+.submit-button:focus-visible, .visibility-button:focus-visible, a:focus-visible { outline: 3px solid rgb(210 11 131 / 35%); outline-offset: 3px; }
+.security-note { display: flex; min-height: 72px; align-items: center; gap: 14px; margin-top: 12px; padding: 12px 16px; border-radius: 10px; background: #f5f6f8; color: #566782; }
+.security-note > svg { width: 20px; min-width: 20px; color: #07966f; stroke-width: 2; }
+.security-note div { display: grid; gap: 4px; }
+.security-note strong { font-size: 14px; font-weight: 600; }
+.security-note span { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.form-message { min-height: 22px; margin: 14px 0 0; color: #65758e; font-size: 13px; line-height: 1.5; }
+
+@media (min-width: 681px) {
+  html, body, #root { width: 100%; height: 100%; overflow: hidden; }
+  .login-layout { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  .brand-panel { min-height: 0; }
+}
+
+@media (max-width: 900px) {
+  .login-layout { grid-template-columns: 1fr 1fr; }
+  .brand-panel { padding-right: 26px; padding-left: 26px; }
+  .brand-mark { left: 26px; }
+  .brand-copy { margin-left: 66px; }
+  .features { gap: 12px; }
+  .feature { align-items: flex-start; gap: 8px; font-size: 12px; }
+  .feature svg { width: 17px; min-width: 17px; }
+  .form-panel { padding-right: 30px; padding-left: 30px; }
+}
+@media (max-width: 680px) {
+  .login-layout { grid-template-columns: 1fr; }
+  .brand-panel { min-height: auto; padding: 22px 24px 25px; }
+  .brand-mark { top: 20px; left: 24px; width: 46px; height: 46px; border-radius: 14px; }
+  .brand-copy { min-height: 48px; margin-left: 60px; }
+  .brand-name { font-size: 18px; }
+  .brand-tagline { margin-top: 4px; font-size: 12px; }
+  .brand-message { margin-top: 40px; padding: 0 0 26px; }
+  .eyebrow { font-size: 11px; letter-spacing: 1.7px; }
+  .brand-message h1 { margin: 15px 0 12px; font-size: clamp(34px, 9vw, 46px); letter-spacing: -1.7px; }
+  .brand-description { font-size: 14px; line-height: 1.6; }
+  .features { gap: 10px; }
+  .feature { gap: 7px; font-size: 11px; }
+  .feature svg { width: 16px; min-width: 16px; }
+  .form-panel { padding: 34px 24px 28px; }
+  .form-wrap h2 { margin-top: 16px; font-size: 36px; }
+  .form-intro { margin-bottom: 26px; font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .brand-panel { padding-right: 18px; padding-left: 18px; }
+  .brand-mark { left: 18px; }
+  .brand-name { font-size: 16px; }
+  .features { grid-template-columns: 1fr; gap: 8px; }
+  .feature br { display: none; }
+  .form-panel { padding-right: 18px; padding-left: 18px; }
+  .form-options { align-items: flex-start; flex-direction: column; margin-bottom: 26px; }
+}
