@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, ChartNoAxesColumnIncreasing, ShieldCheck, Factory, LockKeyhole } from 'lucide-react';
+import Dashboard from './Dashboard.jsx';
 
 const roles = [
   'SUPER ADMINISTRATOR',
@@ -21,11 +22,57 @@ const roles = [
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [isRegistering, setIsRegistering] = useState(false);
+  const [registeredUser, setRegisteredUser] = useState(null);
+  const [authenticatedUser, setAuthenticatedUser] = useState(null);
   const [message, setMessage] = useState('');
 
-  function handleSubmit(event) {
+  function handleLogin(event) {
     event.preventDefault();
-    setMessage('Frontend demo: login details are ready to connect to your ERP.');
+    const formData = new FormData(event.currentTarget);
+    const email = formData.get('username')?.toString().trim().toLowerCase();
+    const password = formData.get('password')?.toString();
+
+    if (!registeredUser) {
+      setMessage('Please register before signing in.');
+    } else if (email !== registeredUser.email || password !== registeredUser.password) {
+      setMessage('Email or password is incorrect.');
+    } else {
+      setAuthenticatedUser({
+        name: registeredUser.name,
+        email: registeredUser.email,
+        role: formData.get('role')?.toString() || 'MANAGING DIRECTOR',
+      });
+    }
+  }
+
+  if (authenticatedUser) {
+    return <Dashboard user={authenticatedUser} onSignOut={() => setAuthenticatedUser(null)} />;
+  }
+
+  function handleRegister(event) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = formData.get('name')?.toString().trim();
+    const email = formData.get('email')?.toString().trim().toLowerCase();
+    const password = formData.get('password')?.toString();
+    const confirmPassword = formData.get('confirmPassword')?.toString();
+
+    if (password !== confirmPassword) {
+      setMessage('Passwords do not match.');
+      return;
+    }
+
+    setRegisteredUser({ name, email, password });
+    setIsRegistering(false);
+    setShowPassword(false);
+    setMessage('Registration complete. Sign in with your new credentials.');
+  }
+
+  function toggleAuthMode() {
+    setIsRegistering(!isRegistering);
+    setShowPassword(false);
+    setMessage('');
   }
 
   return (
@@ -52,44 +99,79 @@ export default function LoginPage() {
         </div>
       </section>
 
-      <section className="form-panel" aria-label="Sign in">
+      <section className="form-panel" aria-label={isRegistering ? 'Register' : 'Sign in'}>
         <div className="form-wrap">
-          <p className="form-eyebrow">SECURE ERP ACCESS</p>
-          <h2>Welcome back</h2>
-          <p className="form-intro">Sign in with your HIGHGRIPSOCKS employee credentials.</p>
+          <p className="form-eyebrow">{isRegistering ? 'CREATE YOUR ACCOUNT' : 'SECURE ERP ACCESS'}</p>
+          <h2>{isRegistering ? 'Create account' : 'Welcome back'}</h2>
+          <p className="form-intro">
+            {isRegistering
+              ? 'Register to access the HIGHGRIPSOCKS workspace.'
+              : 'Sign in with your HIGHGRIPSOCKS employee credentials.'}
+          </p>
 
-          <form onSubmit={handleSubmit}>
-            <label className="field-label" htmlFor="username">Username / Email</label>
-            <input id="username" name="username" type="text" autoComplete="username" required />
+          {isRegistering ? (
+            <form onSubmit={handleRegister} autoComplete="off">
+              <label className="field-label" htmlFor="register-name">Name</label>
+              <input id="register-name" name="name" type="text" autoComplete="name" required />
 
-            <label className="field-label" htmlFor="password">Password</label>
-            <div className="password-field">
-              <input id="password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required />
-              <button className="visibility-button" type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>
-                {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-              </button>
-            </div>
+              <label className="field-label" htmlFor="register-email">Username / Email</label>
+              <input id="register-email" name="email" type="email" autoComplete="off" required />
 
-            <label className="field-label" htmlFor="role">Demo role</label>
-            <select id="role" name="role" defaultValue={roles[0]}>
-              {roles.map((role) => <option key={role}>{role}</option>)}
-            </select>
-
-            <div className="form-options">
-              <label className="remember"><input type="checkbox" name="remember" defaultChecked /> <span>Remember me</span></label>
-              <a href="#forgot-password" onClick={(event) => { event.preventDefault(); setMessage('Please contact your ERP administrator to reset your password.'); }}>Forgot password?</a>
-            </div>
-
-            <button className="submit-button" type="submit">Login to HIGHGRIPSOCKS ERP</button>
-            <div className="security-note">
-              <LockKeyhole aria-hidden="true" />
-              <div>
-                <strong>Secure enterprise access</strong>
-                <span>Role permissions and activity are audited.</span>
+              <label className="field-label" htmlFor="register-password">Password</label>
+              <div className="password-field">
+                <input id="register-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" minLength={8} required />
+                <button className="visibility-button" type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>
+                  {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                </button>
               </div>
+
+              <label className="field-label" htmlFor="confirm-password">Confirm password</label>
+              <input id="confirm-password" name="confirmPassword" type="password" autoComplete="new-password" minLength={8} required />
+              <button className="submit-button" type="submit">Register</button>
+              <p className="auth-switch">
+                Already registered?{' '}
+                <button type="button" onClick={toggleAuthMode}>Sign in</button>
+              </p>
+            </form>
+          ) : (
+            <form onSubmit={handleLogin} autoComplete="off">
+              <label className="field-label" htmlFor="username">Username / Email</label>
+              <input id="username" name="username" type="text" autoComplete="off" required />
+
+              <label className="field-label" htmlFor="password">Password</label>
+              <div className="password-field">
+                <input id="password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required />
+                <button className="visibility-button" type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>
+                  {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                </button>
+              </div>
+
+              <label className="field-label" htmlFor="role">Demo role</label>
+              <select id="role" name="role" defaultValue="MANAGING DIRECTOR">
+                {roles.map((role) => <option key={role}>{role}</option>)}
+              </select>
+
+              <div className="form-options">
+                <label className="remember"><input type="checkbox" name="remember" /> <span>Remember me</span></label>
+                <a href="#forgot-password" onClick={(event) => { event.preventDefault(); setMessage('Please contact your ERP administrator to reset your password.'); }}>Forgot password?</a>
+              </div>
+
+              <button className="submit-button" type="submit">Login to HIGHGRIPSOCKS ERP</button>
+              <p className="auth-switch">
+                Don't have an account?{' '}
+                <button type="button" onClick={toggleAuthMode}>Register</button>
+              </p>
+            </form>
+          )}
+
+          <p className="form-message" role="status">{message}</p>
+          <div className="security-note">
+            <LockKeyhole aria-hidden="true" />
+            <div>
+              <strong>Secure enterprise access</strong>
+              <span>Role permissions and activity are audited.</span>
             </div>
-            <p className="form-message" role="status">{message}</p>
-          </form>
+          </div>
         </div>
       </section>
     </main>

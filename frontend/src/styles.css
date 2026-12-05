@@ -64,12 +64,9 @@ form > select { padding: 0 14px; color: #52627c; font-size: 14px; font-weight: 6
 .security-note strong { font-size: 14px; font-weight: 600; }
 .security-note span { color: var(--muted); font-size: 13px; line-height: 1.4; }
 .form-message { min-height: 22px; margin: 14px 0 0; color: #65758e; font-size: 13px; line-height: 1.5; }
-
-@media (min-width: 681px) {
-  html, body, #root { width: 100%; height: 100%; overflow: hidden; }
-  .login-layout { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
-  .brand-panel { min-height: 0; }
-}
+.auth-switch { margin: 10px 0 0; color: #64738b; font-size: 13px; text-align: center; }
+.auth-switch button { padding: 0; border: 0; background: none; color: var(--pink); font: inherit; font-weight: 600; cursor: pointer; }
+.auth-switch button:hover { text-decoration: underline; }
 
 @media (max-width: 900px) {
   .login-layout { grid-template-columns: 1fr 1fr; }
@@ -81,7 +78,7 @@ form > select { padding: 0 14px; color: #52627c; font-size: 14px; font-weight: 6
   .feature svg { width: 17px; min-width: 17px; }
   .form-panel { padding-right: 30px; padding-left: 30px; }
 }
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   .login-layout { grid-template-columns: 1fr; }
   .brand-panel { min-height: auto; padding: 22px 24px 25px; }
   .brand-mark { top: 20px; left: 24px; width: 46px; height: 46px; border-radius: 14px; }
